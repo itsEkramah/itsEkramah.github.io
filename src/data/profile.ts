@@ -6,7 +6,7 @@ export const profile = {
   photo: '/assets/profile-headshot.webp',
   qualification: 'BS Bioinformatics graduate, Quaid-i-Azam University',
   homeSummary:
-    'My academic work uses computational methods to study biological data, with interests in microbial genomics, antimicrobial resistance and transcriptomics.',
+    'I am a Bioinformatics graduate from Quaid-i-Azam University with an interest in machine learning, data science and computational biology. My academic work includes predictive modelling of antimicrobial resistance, genomic data analysis and public health AMR surveillance. I am particularly interested in statistical modelling, model interpretability, predictive analytics and the development of reliable and reproducible computational methods for complex scientific problems.',
   portfolioSummary:
     'This portfolio presents my bioinformatics education, research internship and academic projects in microbial genomics, antimicrobial resistance and transcriptomics.',
   summary:
