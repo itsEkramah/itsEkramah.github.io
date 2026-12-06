@@ -245,7 +245,7 @@ test('retained article has dates, category routes and the revised homepage order
   await expect(page.locator('.featured-article')).toHaveCount(
     Math.min(sources.filter((a) => !a.data.draft).length, 3),
   );
-  await expect(page.locator('.home-service-links li')).toHaveCount(5);
+  await expect(page.locator('.home-services-preview')).toHaveCount(0);
   await expect(page.locator('.compact-work article')).toHaveCount(2);
   expect(
     await page
