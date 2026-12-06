@@ -255,7 +255,7 @@ test('retained article has dates, category routes and the revised homepage order
           .slice(0, 3)
           .map((section) => section.getAttribute('aria-labelledby')),
       ),
-  ).toEqual(['featured-writing', 'selected-work']);
+  ).toEqual(['featured-writing', 'selected-work', 'background-title']);
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [name, url] of [
