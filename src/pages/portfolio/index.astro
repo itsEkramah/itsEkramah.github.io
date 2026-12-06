@@ -14,9 +14,6 @@ const projects = (await getCollection('projects')).sort(
 const principal = projects.filter(
   (p) => p.data.kind !== 'Software demonstration',
 );
-const additional = projects.filter(
-  (p) => p.data.kind === 'Software demonstration',
-);
 const { education } = profile;
 ---
 
@@ -59,7 +56,6 @@ const { education } = profile;
       <a href="#experience">Experience</a>
       <a href="#skills">Technical Skills</a>
       <a href="#projects">Selected Projects</a>
-      <a href="#additional-work">Additional Work</a>
       <a href="#professional-contact">Contact</a>
     </nav>
     <section
@@ -105,7 +101,7 @@ const { education } = profile;
       id="skills"
       aria-labelledby="skills-title"
     >
-      <h2 id="skills-title">Technical Skills</h2>
+      <h2 id="skills-title">Bioinformatics & Computational Skills</h2>
       <dl class="skills professional-skills">
         {profile.skills.map((skill) => (
           <div>
@@ -124,8 +120,7 @@ const { education } = profile;
         <span id="academic-title">Selected Projects</span>
       </h2>
       <p class="section-intro">
-        Academic research and team development, with methods, results and source
-        code.
+        Academic projects, with methods, results, limitations and source code.
       </p>
       <div class="work-list portfolio-projects">
         {principal.map((project) => (
@@ -138,32 +133,14 @@ const { education } = profile;
       </div>
     </section>
     <section
-      class="portfolio-section"
-      id="additional-work"
-      aria-labelledby="additional-title"
-    >
-      <h2 id="additional-title">Additional Work</h2>
-      <h3 id="software-title">Additional Projects & Prototypes</h3>
-      <p class="section-intro">
-        Independent, AI-assisted software demonstrations with public setup and
-        validation records. These are separate from the internships and academic
-        projects above.
-      </p>
-      <div class="additional-projects">
-        {additional.map((project) => (
-          <ProjectEntry project={project} compact />
-        ))}
-      </div>
-    </section>
-    <section
       class="portfolio-section portfolio-contact"
       id="professional-contact"
       aria-labelledby="professional-contact-title"
     >
       <h2 id="professional-contact-title">Contact & Professional Links</h2>
       <p>
-        For research opportunities or a defined development project, get in
-        touch with the question and the output you need.
+        For postgraduate study, research opportunities or academic collaboration,
+        get in touch.
       </p>
       <EmailLink />
       <div class="actions professional-links">
