@@ -19,10 +19,10 @@ test('booking is opt-in, isolated and usable without JavaScript', async ({
     }),
   );
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/contact/');
+  await page.goto('/services/');
   await expect(
     page.getByRole('link', { name: 'Book a free 15-minute call', exact: true }),
-  ).toHaveAttribute('href', '/contact/#booking');
+  ).toHaveAttribute('href', '/services/#booking');
   await expect(page.locator('iframe')).toHaveCount(0);
   expect(remote).toEqual([]);
   await expect(
@@ -72,7 +72,7 @@ test('booking is opt-in, isolated and usable without JavaScript', async ({
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const noScript = await context.newPage();
-    await noScript.goto('http://127.0.0.1:4321/contact/');
+    await noScript.goto('http://127.0.0.1:4321/services/');
     await expect(noScript.locator('iframe')).toHaveCount(0);
     await expect(
       noScript.getByRole('button', { name: 'Show booking calendar' }),

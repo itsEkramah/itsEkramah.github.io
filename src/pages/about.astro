@@ -7,7 +7,7 @@ import ExperienceTimeline from '../components/ExperienceTimeline.astro';
 
 <BaseLayout
   title="About & experience"
-  description="Muhammad Ekramah's bioinformatics education at Quaid-i-Azam University, NIH research internship and Python development experience."
+  description="Muhammad Ekramah's bioinformatics education, NIH research internship and academic interests in microbial genomics, antimicrobial resistance and transcriptomics."
 >
   <div class="wrap">
     <header class="page-head">
@@ -40,11 +40,6 @@ import ExperienceTimeline from '../components/ExperienceTimeline.astro';
           strengthen my foundations in statistics, machine learning and
           computational biology.
         </p>
-        <p>
-          I also work on practical Python and data tasks: preparing checked
-          datasets, producing figures and building small tools with documented
-          outputs.
-        </p>
         <a class="text-link" href="/portfolio/">
           Explore my work →
         </a>
@@ -73,15 +68,14 @@ import ExperienceTimeline from '../components/ExperienceTimeline.astro';
         <h3>Selected foundations</h3>
         <p>{profile.education.coursework.join('; ')}.</p>
         <p>
-          Coursework, internships and independent demonstrations are labelled in
-          the <a href="/portfolio/">portfolio</a>; they are not presented as
-          equivalent to employment or client delivery.
+          My <a href="/portfolio/">portfolio</a> describes the methods and
+          limitations of each academic project.
         </p>
       </div>
     </section>
     <section class="section">
-      <p class="eyebrow">Tools & methods</p>
-      <h2>A practical working toolkit.</h2>
+      <p class="eyebrow">Research methods</p>
+      <h2>Computational toolkit.</h2>
       <dl class="skills">
         {profile.skills.map((skill) => (
           <div>
