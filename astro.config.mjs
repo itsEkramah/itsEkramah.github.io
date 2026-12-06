@@ -56,6 +56,8 @@ export default defineConfig({
       filter: (url) =>
         !url.includes('/404') &&
         !url.includes('/work/') &&
+        !url.includes('/services/') &&
+        !/\/(data-quality-workbench|reviewflow|site-audit-kit)\/$/.test(url) &&
         (!reviewBuild || !url.includes('/writing/')),
     }),
   ],

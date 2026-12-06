@@ -25,9 +25,8 @@ test('recruiter follows the expanded resume and downloads the real CV', async ({
   await expect(sections).toHaveText([
     'Education',
     'Professional Experience',
-    'Technical Skills',
+    'Bioinformatics & Computational Skills',
     'Selected Projects',
-    'Additional Work',
     'Contact & Professional Links',
   ]);
   for (const [link, section] of [
@@ -53,7 +52,7 @@ test('recruiter follows the expanded resume and downloads the real CV', async ({
   await expect(page.locator('#skills dt')).toHaveCount(6);
   await expect(page.locator('#projects .project-entry')).toHaveCount(3);
   await expect(page.locator('#projects .project-facts')).toHaveCount(3);
-  await expect(page.locator('#additional-work .project-entry')).toHaveCount(2);
+  await expect(page.locator('#additional-work')).toHaveCount(0);
   await expect(page.locator('a[href*="site-audit-kit"]')).toHaveCount(0);
   await expect(page.locator('main header')).not.toContainText('AI-assisted');
   await expect(
@@ -75,8 +74,7 @@ test('recruiter follows the expanded resume and downloads the real CV', async ({
 test('client selects a service and follows scope and evidence to contact', async ({
   page,
 }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'View services', exact: true }).click();
+  await page.goto('/services/');
   await expect(page.locator('h1')).toHaveText('Services');
   await expect(page.locator('.service-index > article')).toHaveCount(5);
   await expect(
@@ -202,7 +200,6 @@ test('page purposes, active navigation, reflow and axe on desktop and mobile', a
   const names = [
     'Home',
     'Portfolio',
-    'Services',
     'Writing',
     'About',
     'Contact',
@@ -214,7 +211,6 @@ test('page purposes, active navigation, reflow and axe on desktop and mobile', a
     for (const [name, route] of [
       ['home', '/'],
       ['portfolio', '/portfolio/'],
-      ['services', '/services/'],
       ['writing', '/writing/'],
     ]) {
       await page.goto(route);

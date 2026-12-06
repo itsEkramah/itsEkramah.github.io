@@ -6,11 +6,11 @@ export const profile = {
   photo: '/assets/profile-headshot.webp',
   qualification: 'BS Bioinformatics graduate, Quaid-i-Azam University',
   homeSummary:
-    'I work with biological data, Python and practical software tools—from genomic analysis to useful web applications.',
+    'My academic work uses computational methods to study biological data, with interests in microbial genomics, antimicrobial resistance and transcriptomics.',
   portfolioSummary:
-    'I study biological data and develop the software around it. These academic projects and internships trace my work in microbial genomics, transcriptomics and Python development.',
+    'This portfolio presents my bioinformatics education, research internship and academic projects in microbial genomics, antimicrobial resistance and transcriptomics.',
   summary:
-    'I’m a Bioinformatics graduate from Quaid-i-Azam University, Islamabad. My research interests centre on microbial genomics, antimicrobial resistance and transcriptomics, with a focus on reproducible analysis. I use Python and R to explore data, create visualisations and build practical tools, alongside developing software and web applications. I also work on technical SEO and content optimisation. I’m looking to deepen my research and computational skills through postgraduate study in bioinformatics and data science.',
+    'I’m a Bioinformatics graduate from Quaid-i-Azam University, Islamabad. My research interests centre on microbial genomics, antimicrobial resistance and transcriptomics, with a focus on reproducible analysis. I use Python and R to examine biological data, evaluate computational methods and communicate results. I’m looking to deepen my research and computational skills through postgraduate study in bioinformatics and data science.',
   education: {
     degree: 'BS in Bioinformatics',
     institution: 'Quaid-i-Azam University, Islamabad',

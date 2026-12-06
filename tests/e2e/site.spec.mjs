@@ -109,8 +109,10 @@ test('recruiter and client paths work in two clicks', async ({ page }) => {
     page.getByRole('link', { name: 'View source on GitHub' }),
   ).toBeVisible();
   await page.goto('/');
-  await page.getByRole('link', { name: 'View services' }).click();
-  await page.getByRole('link', { name: 'Discuss a project' }).click();
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Contact', exact: true })
+    .click();
   await expect(
     page.getByRole('link', { name: 'Email', exact: true }),
   ).toHaveAttribute('href', 'mailto:its.ekramah@outlook.com');
@@ -138,7 +140,7 @@ test('keyboard skip link, visible navigation and enlarged rem sizing', async ({
   ).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  for (const name of ['Portfolio', 'Services', 'Writing', 'About', 'Contact'])
+  for (const name of ['Portfolio', 'Writing', 'About', 'Contact'])
     await expect(
       page
         .getByRole('navigation', { name: 'Main navigation' })
@@ -243,7 +245,7 @@ test('retained article has dates, category routes and the revised homepage order
   await expect(page.locator('.featured-article')).toHaveCount(
     Math.min(sources.filter((a) => !a.data.draft).length, 3),
   );
-  await expect(page.locator('.home-service-links li')).toHaveCount(5);
+  await expect(page.locator('.home-services-preview')).toHaveCount(0);
   await expect(page.locator('.compact-work article')).toHaveCount(2);
   expect(
     await page
@@ -253,7 +255,7 @@ test('retained article has dates, category routes and the revised homepage order
           .slice(0, 3)
           .map((section) => section.getAttribute('aria-labelledby')),
       ),
-  ).toEqual(['featured-writing', 'services-title', 'selected-work']);
+  ).toEqual(['featured-writing', 'selected-work', 'background-title']);
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [name, url] of [
